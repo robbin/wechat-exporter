@@ -1,0 +1,19 @@
+name: Documentation or spec improvement
+description: Suggest an improvement to SKILL.md, references, or verification criteria
+title: "[Enhancement]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: Describe what is unclear or missing in the current specification or skill instructions.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the proposed documentation or verification improvement without including private data.
+    validations:
+      required: true

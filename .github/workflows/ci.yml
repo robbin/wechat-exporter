@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check whitespace in submitted changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [[ ! "$BASE_SHA" =~ ^[0-9a-fA-F]{40}$ || "$BASE_SHA" =~ ^0+$ ]] ||
+             ! git rev-parse --verify --quiet "$BASE_SHA^{commit}" > /dev/null; then
+            if ! git rev-parse --verify --quiet HEAD~1 > /dev/null; then
+              echo "No comparison base or parent commit; skipping whitespace check."
+              exit 0
+            fi
+            BASE_SHA=HEAD~1
+          fi
+          git diff --check "$BASE_SHA" "$HEAD_SHA"
+      - name: Run documentation and privacy checks
+        run: python3 scripts/check_docs.py

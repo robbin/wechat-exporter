@@ -1,0 +1,27 @@
+name: Bug report
+description: Report an inaccuracy or broken workflow in the skill or specification
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the specification mismatch, broken link, or workflow issue.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Sanitized details
+      description: Include relevant steps or observed behavior. Never paste real keys, salts, chat contents, or private paths.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: macOS version, WeChat version, and coding agent used.
+      placeholder: "macOS 15.x / WeChat 4.x / Claude Code"
+    validations:
+      required: true
